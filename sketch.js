@@ -2,7 +2,7 @@ const r = require("raylib");
 const p = require("./patterns");
 const u = require("./utils");
 
-function setup() {
+const setup = () => {
     const world = {
         windowWidth: 600,
         windowHeight: 600,
@@ -13,16 +13,16 @@ function setup() {
     world.lifeArray = u.initEmptyArray(world.rows, world.cols);
 
     // initialize the patterns here
-    p.initPuslarPattern(world);
+    p.initGliderPattern(world);
 
     r.SetTraceLogLevel(r.LOG_NONE);
     r.InitWindow(world.windowWidth, world.windowHeight, "GAME OF LIFE");
     r.SetTargetFPS(5);
 
     return world;
-}
+};
 
-function drawLifeGrid(world) {
+const drawLifeGrid = (world) => {
     const cellSide = world.windowWidth / world.cols;
 
     for (let row = 0; row < world.rows; row++) {
@@ -35,9 +35,9 @@ function drawLifeGrid(world) {
             r.DrawRectangle(posX, posY, cellSide, cellSide, color);
         }
     }
-}
+};
 
-function updateCell(world, nextGenArray, currGenArray, row, col) {
+const updateCell = (world, nextGenArray, currGenArray, row, col) => {
     let neighbours = 0;
     const currentCell = currGenArray[row][col];
 
@@ -54,51 +54,45 @@ function updateCell(world, nextGenArray, currGenArray, row, col) {
         }
     }
 
-    if(neighbours === 2 && currentCell || neighbours === 3) {
+    if ((neighbours === 2 && currentCell) || neighbours === 3) {
         nextGenArray[row][col] = 1;
         return;
     }
-    
-    nextGenArray[row][col] = 0;
-}
 
-function updateLifeGrid(world) {
+    nextGenArray[row][col] = 0;
+};
+
+const updateLifeGrid = (world) => {
     const nextGenArray = u.copyArray(world.lifeArray, world.rows, world.cols);
 
     for (let row = 0; row < world.rows; row++) {
         for (let col = 0; col < world.cols; col++) {
-            updateCell(
-                world,
-                nextGenArray,
-                world.lifeArray,
-                row,
-                col,
-            );
+            updateCell(world, nextGenArray, world.lifeArray, row, col);
         }
     }
 
-    world.lifeArray = nextGenArray
-}
+    world.lifeArray = nextGenArray;
+};
 
-function isRunning() {
+const isRunning = () => {
     return !r.WindowShouldClose();
-}
+};
 
-function draw(world) {
+const draw = (world) => {
     r.BeginDrawing();
 
     drawLifeGrid(world);
 
     r.EndDrawing();
-}
+};
 
-function update(world) {
+const update = (world) => {
     updateLifeGrid(world);
-}
+};
 
-function tearDown() {
+const tearDown = () => {
     r.CloseWindow();
-}
+};
 
 module.exports = {
     setup,

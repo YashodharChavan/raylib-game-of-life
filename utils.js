@@ -1,4 +1,4 @@
-function copyArray(sourceArray, rows, cols) {
+const copyArray = (sourceArray, rows, cols) => {
     const copy = [];
 
     for (let i = 0; i < rows; i++) {
@@ -10,9 +10,9 @@ function copyArray(sourceArray, rows, cols) {
     }
 
     return copy;
-}
+};
 
-function initEmptyArray(rows, cols) {
+const initEmptyArray = (rows, cols) => {
     const emptyArray = [];
 
     for (let i = 0; i < rows; i++) {
@@ -24,11 +24,9 @@ function initEmptyArray(rows, cols) {
     }
 
     return emptyArray;
-}
-
-
+};
 
 module.exports = {
     copyArray,
     initEmptyArray,
-}
+};

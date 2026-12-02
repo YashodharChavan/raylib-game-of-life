@@ -1,5 +1,5 @@
-// these patterns were generated from chatgpt for illustration and testing of game of life 
-function initPuslarPattern(world) {
+// these patterns were generated from chatgpt for illustration and testing of game of life
+const initPuslarPattern = (world) => {
     const pulsar = [
         [0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0],
         [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -23,9 +23,9 @@ function initPuslarPattern(world) {
             world.lifeArray[startRow + row][startCol + col] = pulsar[row][col];
         }
     }
-}
+};
 
-function initGliderPattern(world) {
+const initGliderPattern = (world) => {
     const pattern = [
         [0, 1, 0],
         [0, 0, 1],
@@ -40,9 +40,9 @@ function initGliderPattern(world) {
             world.lifeArray[startRow + row][startCol + col] = pattern[row][col];
         }
     }
-}
+};
 
-function initBeaconPattern(world) {
+const initBeaconPattern = (world) => {
     const pattern = [
         [1, 1, 0, 0],
         [1, 1, 0, 0],
@@ -58,10 +58,10 @@ function initBeaconPattern(world) {
             world.lifeArray[startRow + row][startCol + col] = pattern[row][col];
         }
     }
-}
+};
 
 module.exports = {
     initPuslarPattern,
     initGliderPattern,
     initBeaconPattern,
-}
+};
